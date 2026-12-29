@@ -22,6 +22,9 @@ struct SessionControls: View {
             GlassEffectContainer(spacing: 20) {
                 if isOpen {
                     panel
+                        // Taps between the controls shouldn't reach the area behind, which closes the panel.
+                        .contentShape(.rect(cornerRadius: 34))
+                        .onTapGesture {}
                         .glassEffect(.regular, in: .rect(cornerRadius: 34))
                         .glassEffectID("controls", in: glass)
                 } else {

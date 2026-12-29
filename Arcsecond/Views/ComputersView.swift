@@ -113,7 +113,7 @@ private struct ComputerCard: View {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(computer.name).font(.title3.weight(.semibold)).lineLimit(1)
-                        Text(detail).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+                        Text(detail).font(.subheadline).foregroundStyle(.primary.opacity(0.7)).lineLimit(2)
                     }
                     Spacer(minLength: 0)
                     if computer.isOnline {
@@ -173,7 +173,8 @@ private struct ComputerCard: View {
             parts.append(computer.guestCount == 1 ? "1 person connected" : "\(computer.guestCount) people connected")
         }
         if let preview {
-            parts.append("Last opened \(preview.date.formatted(.relative(presentation: .named)))")
+            let isRecent = preview.date.timeIntervalSinceNow > -60
+            parts.append("Last opened \(isRecent ? "just now" : preview.date.formatted(.relative(presentation: .named)))")
         } else if parts.isEmpty {
             parts.append("Ready to connect")
         }
