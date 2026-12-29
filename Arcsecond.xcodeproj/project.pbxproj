@@ -1,0 +1,206 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A50000000000000000000001 /* StreamKit in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000002 /* StreamKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A50000000000000000000003 /* Arcsecond.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Arcsecond.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A50000000000000000000004 /* Arcsecond */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Arcsecond; sourceTree = "<group>"; };
+		A50000000000000000000005 /* Config */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Config; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A50000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A50000000000000000000001 /* StreamKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A50000000000000000000007 = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000004 /* Arcsecond */,
+				A50000000000000000000005 /* Config */,
+				A50000000000000000000008 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A50000000000000000000008 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A50000000000000000000003 /* Arcsecond.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000009 /* Arcsecond */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5000000000000000000000A /* Build configuration list for PBXNativeTarget "Arcsecond" */;
+			buildPhases = (
+				A5000000000000000000000B /* Sources */,
+				A50000000000000000000006 /* Frameworks */,
+				A5000000000000000000000C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A50000000000000000000004 /* Arcsecond */,
+			);
+			name = Arcsecond;
+			packageProductDependencies = (
+				A50000000000000000000002 /* StreamKit */,
+			);
+			productName = Arcsecond;
+			productReference = A50000000000000000000003 /* Arcsecond.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A5000000000000000000000D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = A5000000000000000000000E /* Build configuration list for PBXProject "Arcsecond" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A50000000000000000000007;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A5000000000000000000000F /* XCLocalSwiftPackageReference "Packages/StreamKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A50000000000000000000008 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000000000000000000009 /* Arcsecond */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A5000000000000000000000C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A5000000000000000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A50000000000000000000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A50000000000000000000005 /* Config */;
+			baseConfigurationReferenceRelativePath = Shared.xcconfig;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				INFOPLIST_FILE = "Config/Debug-Info.plist";
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A50000000000000000000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A50000000000000000000005 /* Config */;
+			baseConfigurationReferenceRelativePath = Shared.xcconfig;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A50000000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A50000000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A5000000000000000000000A /* Build configuration list for PBXNativeTarget "Arcsecond" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A50000000000000000000012 /* Debug */,
+				A50000000000000000000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A5000000000000000000000E /* Build configuration list for PBXProject "Arcsecond" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A50000000000000000000010 /* Debug */,
+				A50000000000000000000011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A5000000000000000000000F /* XCLocalSwiftPackageReference "Packages/StreamKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/StreamKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A50000000000000000000002 /* StreamKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StreamKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A5000000000000000000000D /* Project object */;
+}

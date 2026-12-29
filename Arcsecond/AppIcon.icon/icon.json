@@ -1,0 +1,89 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "extended-srgb:0.04314,0.14902,0.18824,1.00000",
+          "extended-srgb:0.10196,0.43137,0.46275,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "extended-srgb:0.02353,0.07451,0.09804,1.00000",
+          "extended-srgb:0.05882,0.23922,0.27451,1.00000"
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "window.svg",
+          "name": "window"
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.8
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "house.svg",
+          "name": "house"
+        },
+        {
+          "image-name": "hill.svg",
+          "name": "hill"
+        }
+      ],
+      "specular": false,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.3
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "trail-near.svg",
+          "name": "trail-near"
+        },
+        {
+          "image-name": "trail-middle.svg",
+          "name": "trail-middle"
+        },
+        {
+          "image-name": "trail-far.svg",
+          "name": "trail-far"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.4
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}
