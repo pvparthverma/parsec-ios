@@ -24,8 +24,8 @@ struct SignInView: View {
             .padding(.horizontal, 24)
             .padding(.vertical, 24)
             .frame(maxWidth: .infinity)
-            .containerRelativeFrame(.vertical, alignment: verticalSizeClass == .compact ? .top : .center) { height, _ in height }
         }
+        .defaultScrollAnchor(verticalSizeClass == .compact ? .top : .center, for: .alignment)
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
         .background { backdrop }
