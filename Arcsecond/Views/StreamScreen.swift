@@ -9,6 +9,7 @@ struct StreamScreen: View {
     @Environment(Preferences.self) private var preferences
     @Environment(\.scenePhase) private var scenePhase
     @State private var keyBarHeight: CGFloat = 0
+    @State private var isPanelOpen = false
 
     var body: some View {
         ZStack {
@@ -34,6 +35,7 @@ struct StreamScreen: View {
             default: break
             }
         }
+        .onChange(of: model.state) { _, state in if state != .streaming { isPanelOpen = false } }
         .onChange(of: preferences.quality) { model.applyPreferences() }
         .onChange(of: preferences.touchMode) { model.applyPreferences() }
         .onChange(of: preferences.isMuted) { model.applyPreferences() }
@@ -50,7 +52,7 @@ struct StreamScreen: View {
             if model.isObscured {
                 Banner(symbol: "lock.display", text: "Windows is showing a secure screen. Respond to it on the PC.")
             }
-            if preferences.showsStats { StatsPill(stats: model.stats) }
+            if preferences.showsStats, !isPanelOpen { StatsPill(stats: model.stats) }
             Spacer()
             if model.isKeyboardVisible {
                 KeyBar(model: model)
@@ -63,7 +65,7 @@ struct StreamScreen: View {
         .animation(.smooth, value: model.isInterrupted)
         .animation(.smooth, value: model.isObscured)
 
-        SessionControls(model: model, close: leave)
+        SessionControls(model: model, isOpen: $isPanelOpen, close: leave)
     }
 
     private func leave() {
@@ -114,7 +116,7 @@ private struct ConnectionStatus: View {
         }
         .padding(28)
         .frame(maxWidth: 380)
-        .glassEffect(.regular, in: .rect(cornerRadius: 36))
+        .glassEffect(.overPicture, in: .rect(cornerRadius: 36))
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
@@ -145,7 +147,7 @@ private struct Banner: View {
             .font(.callout.weight(.medium))
             .padding(.horizontal, 18)
             .padding(.vertical, 12)
-            .glassEffect(.regular)
+            .glassEffect(.overPicture)
             .padding(.horizontal, 72)
             .transition(.move(edge: .top).combined(with: .opacity))
     }
@@ -159,7 +161,7 @@ private struct StatsPill: View {
             .font(.footnote.monospacedDigit())
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .glassEffect(.regular)
+            .glassEffect(.overPicture)
             .allowsHitTesting(false)
     }
 

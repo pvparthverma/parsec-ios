@@ -4,18 +4,23 @@ import SwiftUI
 /// A small glass button that opens into the session panel. Drag it to any corner that's out of the way.
 struct SessionControls: View {
     let model: StreamModel
+    @Binding var isOpen: Bool
     let close: () -> Void
 
     @Environment(Preferences.self) private var preferences
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var glass
-    @State private var isOpen = false
     @State private var isFaded = false
     @State private var drag = CGSize.zero
     @State private var area = CGSize.zero
 
+    /// The keyboard would cover a bottom corner, so move up while it's showing.
+    private var corner: Preferences.Corner {
+        model.isKeyboardVisible ? preferences.controlsCorner.atTop : preferences.controlsCorner
+    }
+
     var body: some View {
-        ZStack(alignment: preferences.controlsCorner.alignment) {
+        ZStack(alignment: corner.alignment) {
             if isOpen {
                 Color.clear.contentShape(.rect).onTapGesture { setOpen(false) }.accessibilityHidden(true)
             }
@@ -25,18 +30,19 @@ struct SessionControls: View {
                         // Taps between the controls shouldn't reach the area behind, which closes the panel.
                         .contentShape(.rect(cornerRadius: 34))
                         .onTapGesture {}
-                        .glassEffect(.regular, in: .rect(cornerRadius: 34))
+                        .glassEffect(.overPicture, in: .rect(cornerRadius: 34))
                         .glassEffectID("controls", in: glass)
                 } else {
                     openButton
-                        .glassEffect(.regular.interactive(), in: .circle)
+                        .glassEffect(.overPicture.interactive(), in: .circle)
                         .glassEffectID("controls", in: glass)
                 }
             }
             .offset(drag)
             .padding(12)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: preferences.controlsCorner.alignment)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: corner.alignment)
+        .animation(reduceMotion ? nil : .smooth, value: corner)
         .onGeometryChange(for: CGSize.self) { $0.size } action: { area = $0 }
         .ignoresSafeArea(.keyboard)
         .task(id: FadeTrigger(activity: model.activity, isOpen: isOpen)) {
@@ -71,13 +77,13 @@ struct SessionControls: View {
     }
 
     private func drop(_ value: DragGesture.Value) {
-        let start = preferences.controlsCorner.point(in: area)
+        let start = corner.point(in: area)
         let end = CGPoint(x: start.x + value.predictedEndTranslation.width, y: start.y + value.predictedEndTranslation.height)
-        let corner = Preferences.Corner.allCases.min {
+        let nearest = Preferences.Corner.allCases.min {
             $0.point(in: area).distance(to: end) < $1.point(in: area).distance(to: end)
         }
         withAnimation(reduceMotion ? nil : .bouncy) {
-            if let corner { preferences.controlsCorner = corner }
+            if let nearest { preferences.controlsCorner = nearest }
             drag = .zero
         }
     }
@@ -235,6 +241,13 @@ private extension Preferences.Corner {
         case .topTrailing: .topTrailing
         case .bottomLeading: .bottomLeading
         case .bottomTrailing: .bottomTrailing
+        }
+    }
+
+    var atTop: Self {
+        switch self {
+        case .topLeading, .bottomLeading: .topLeading
+        case .topTrailing, .bottomTrailing: .topTrailing
         }
     }
 

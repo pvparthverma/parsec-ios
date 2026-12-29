@@ -13,6 +13,11 @@ extension Color {
     }
 }
 
+extension Glass {
+    /// Dark enough that white text stays readable over a white window on the PC.
+    static var overPicture: Glass { .regular.tint(.black.opacity(0.45)) }
+}
+
 /// A graduated sky: wide arcs marked off like the scale on a sextant.
 struct SkyBackdrop: View {
     @Environment(\.colorScheme) private var colorScheme

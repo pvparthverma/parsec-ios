@@ -8,6 +8,16 @@ struct KeyBar: View {
     private static let functionKeys: [Key] = [.f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8, .f9, .f10, .f11, .f12]
 
     var body: some View {
+        HStack(spacing: 6) {
+            keys
+            Button { model.toggleKeyboard() } label: { cap { Image(systemName: "keyboard.chevron.compact.down") } }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Hide keyboard")
+        }
+        .padding(.trailing, 12)
+    }
+
+    private var keys: some View {
         ScrollView(.horizontal) {
             GlassEffectContainer(spacing: 6) {
                 HStack(spacing: 6) {
@@ -36,10 +46,10 @@ struct KeyBar: View {
                     .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, 12)
+            .padding(.leading, 12)
+            .padding(.vertical, 6)
         }
         .scrollIndicators(.hidden)
-        .scrollClipDisabled()
     }
 
     private func key(_ title: String, _ key: Key) -> some View {
@@ -69,6 +79,6 @@ struct KeyBar: View {
             .frame(minWidth: 44, minHeight: 44)
             .padding(.horizontal, 6)
             .contentShape(.rect)
-            .glassEffect(.regular.tint(tint).interactive(), in: .rect(cornerRadius: 14))
+            .glassEffect((tint == nil ? Glass.overPicture : .regular.tint(tint)).interactive(), in: .rect(cornerRadius: 14))
     }
 }
